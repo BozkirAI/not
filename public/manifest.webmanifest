@@ -1,0 +1,33 @@
+{
+  "name": "BozkırEdu Not",
+  "short_name": "BozkırNot",
+  "description": "Tarayıcı içinde çevrimdışı çalışan PDF ve ders notu özetleyici, FSRS-5/Leitner bilgi kartı ve deneme testi üreticisi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A0A0A",
+  "lang": "tr",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/bozkiredu-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/bozkiredu-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

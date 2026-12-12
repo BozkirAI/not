@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="BozkırEdu Not">
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+  <rect x="88" y="96" width="56" height="56" rx="10" fill="#0A0A0A"/>
+  <rect x="100" y="106" width="32" height="36" rx="3" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="107" y1="118" x2="125" y2="118" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="107" y1="127" x2="125" y2="127" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="107" y1="136" x2="119" y2="136" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="164" y="134" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#0A0A0A">BozkırEdu Not</text>
+  <text x="88" y="256" font-family="Georgia, Times New Roman, serif" font-size="60" font-weight="700" fill="#0A0A0A">PDF ve ders notlarından</text>
+  <text x="88" y="330" font-family="Georgia, Times New Roman, serif" font-size="60" font-weight="700" fill="#0A0A0A">özet, bilgi kartı ve test.</text>
+  <text x="88" y="406" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" fill="#404040">Tamamen tarayıcıda, ücretsiz, reklamsız ve çevrimdışı çalışır.</text>
+  <line x1="88" y1="472" x2="1112" y2="472" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="88" y="522" font-family="ui-monospace, Consolas, monospace" font-size="22" fill="#0A0A0A">not.bozkiredu.org</text>
+  <text x="1112" y="522" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" fill="#52525B">Deniz Çınar Güven · MIT Lisansı</text>
+</svg>
