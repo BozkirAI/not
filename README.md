@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/brand/bozkiredu-white.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/brand/bozkiredu-black.png" />
+    <img alt="BozkırEdu" src="./public/brand/bozkiredu-black.png" width="320" />
+  </picture>
+</p>
 # BozkırEdu Not
 
 [![Canlı Uygulama](https://img.shields.io/badge/Canl%C4%B1-not.bozkiredu.org-000000?style=flat-square)](https://not.bozkiredu.org/)
