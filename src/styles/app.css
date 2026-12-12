@@ -1834,6 +1834,10 @@ html[data-motion='reduced'] .flashcard-button.is-flipped .card-face-front {
   gap: var(--space-4);
 }
 
+.modal-panel > * {
+  flex-shrink: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html[data-motion='full'] .modal-panel {
     animation: modal-enter 220ms var(--ease-out) both;
@@ -1924,6 +1928,16 @@ html[data-motion='reduced'] .flashcard-button.is-flipped .card-face-front {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .workbench {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .study-pane {
+    padding: var(--space-5) var(--space-5);
+  }
+}
+
 @media (max-width: 1024px) {
   .four-col-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1934,7 +1948,7 @@ html[data-motion='reduced'] .flashcard-button.is-flipped .card-face-front {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
