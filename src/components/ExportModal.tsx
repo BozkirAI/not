@@ -9,12 +9,13 @@ import {
   type ImportStrategy,
 } from '../lib/exporters';
 import type { StudyDeck } from '../types/study';
-import { CloseIcon, DownloadIcon } from './Icons';
+import { CloseIcon, DownloadIcon, PrinterIcon } from './Icons';
 
 interface ExportModalProps {
   decks: StudyDeck[];
   activeDeck: StudyDeck | null;
   onImportDecks: (imported: StudyDeck[], strategy: ImportStrategy) => void;
+  onOpenWorksheet: () => void;
   onClose: () => void;
 }
 
@@ -22,6 +23,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   decks,
   activeDeck,
   onImportDecks,
+  onOpenWorksheet,
   onClose,
 }) => {
   const [strategy, setStrategy] = useState<ImportStrategy>('merge');
@@ -175,6 +177,18 @@ export const ExportModal: React.FC<ExportModalProps> = ({
             >
               <DownloadIcon size={14} />
               <span>Ders özeti (.md)</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-icon-lead"
+              onClick={() => {
+                onClose();
+                onOpenWorksheet();
+              }}
+              disabled={!activeDeck}
+            >
+              <PrinterIcon size={14} />
+              <span>A4 Çalışma Kâğıdı</span>
             </button>
           </div>
           <p className="dropzone-hint">

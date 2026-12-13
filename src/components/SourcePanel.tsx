@@ -94,12 +94,12 @@ export const SourcePanel: React.FC<SourcePanelProps> = ({
         >
           <UploadIcon size={20} />
           <p className="dropzone-hint">
-            PDF, .md veya .txt dosyasını buraya bırakın. Dosya yalnızca bu cihazda okunur.
+            PDF, Word (.docx), PowerPoint (.pptx), .md veya .txt bırakın. Dosya yalnızca bu cihazda okunur.
           </p>
           <input
             ref={fileInputRef}
             type="file"
-            accept=".pdf,.md,.txt,text/plain,text/markdown,application/pdf"
+            accept=".pdf,.docx,.pptx,.md,.txt,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation"
             className="sr-only"
             id="note-file-input"
             onChange={(e) => {
@@ -114,7 +114,7 @@ export const SourcePanel: React.FC<SourcePanelProps> = ({
             disabled={isBusy}
             onClick={() => fileInputRef.current?.click()}
           >
-            Dosya seç (PDF / MD / TXT)
+            Dosya seç (PDF / DOCX / PPTX / MD)
           </button>
         </div>
 

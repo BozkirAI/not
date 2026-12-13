@@ -4,7 +4,6 @@ import { LandingPage } from './components/LandingPage';
 import type { SampleLessonMeta } from './data/sampleMeta';
 import type { ParsedStudyPayload } from './lib/aiClient';
 import type { ImportStrategy } from './lib/exporters';
-import { createInitialFsrsState, scheduleCard } from './lib/fsrs';
 import {
   deleteDeckById,
   loadAiSettings,
@@ -45,6 +44,7 @@ const QuizView = lazy(() =>
 );
 const AiDrawerModal = lazy(() => import('./components/AiDrawerModal'));
 const ExportModal = lazy(() => import('./components/ExportModal'));
+const WorksheetModal = lazy(() => import('./components/WorksheetModal'));
 
 interface PendingPdfState {
   file: File;
@@ -98,6 +98,7 @@ export const App: React.FC = () => {
 
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [worksheetModalOpen, setWorksheetModalOpen] = useState(false);
 
   const activeDeck = decks.find((d) => d.id === activeDeckId) ?? decks[0] ?? null;
 
@@ -283,6 +284,43 @@ export const App: React.FC = () => {
       return;
     }
 
+    if (
+      lowerName.endsWith('.docx') ||
+      lowerName.endsWith('.pptx') ||
+      lowerName.endsWith('.doc') ||
+      lowerName.endsWith('.ppt')
+    ) {
+      setPdfBusyMessage('Word / PowerPoint dosyası yerel olarak okunuyor…');
+      try {
+        const { extractOfficeFile } = await import('./lib/officeReader');
+        const extracted = await extractOfficeFile(file);
+        setPendingPdf(null);
+        setTitleInput(file.name.replace(/\.(docx|pptx)$/i, ''));
+        setSourceText(extracted.text);
+        setSourceName(
+          extracted.kind === 'pptx'
+            ? `${file.name} (${extracted.unitCount} slayt)`
+            : `${file.name} (${extracted.unitCount} paragraf)`
+        );
+        setSourceType(extracted.kind);
+        setNotice({
+          kind: 'ok',
+          text:
+            extracted.kind === 'pptx'
+              ? `${file.name} sunusundan ${extracted.unitCount} slayt okundu (${extracted.charCount.toLocaleString('tr-TR')} karakter).`
+              : `${file.name} belgesinden ${extracted.unitCount} paragraf okundu (${extracted.charCount.toLocaleString('tr-TR')} karakter).`,
+        });
+      } catch (err) {
+        setNotice({
+          kind: 'err',
+          text: err instanceof Error ? err.message : 'Word / PowerPoint dosyası okunamadı.',
+        });
+      } finally {
+        setPdfBusyMessage(null);
+      }
+      return;
+    }
+
     if (lowerName.endsWith('.md') || lowerName.endsWith('.txt') || file.type.startsWith('text/')) {
       try {
         const content = await file.text();
@@ -303,7 +341,7 @@ export const App: React.FC = () => {
 
     setNotice({
       kind: 'err',
-      text: 'Desteklenmeyen dosya türü. Yalnızca .pdf, .md veya .txt dosyaları seçebilirsiniz.',
+      text: 'Desteklenmeyen dosya türü. Yalnızca .pdf, .docx, .pptx, .md veya .txt dosyaları seçebilirsiniz.',
     });
   };
 
@@ -498,12 +536,14 @@ export const App: React.FC = () => {
 
   const handleRateCard = useCallback(
     (cardId: string, rating: Rating) => {
-      updateActiveDeck((deck) => ({
-        ...deck,
-        cards: deck.cards.map((card) =>
-          card.id === cardId ? { ...card, fsrs: scheduleCard(card.fsrs, rating) } : card
-        ),
-      }));
+      void import('./lib/fsrs').then(({ scheduleCard }) => {
+        updateActiveDeck((deck) => ({
+          ...deck,
+          cards: deck.cards.map((card) =>
+            card.id === cardId ? { ...card, fsrs: scheduleCard(card.fsrs, rating) } : card
+          ),
+        }));
+      });
     },
     [updateActiveDeck]
   );
@@ -515,27 +555,29 @@ export const App: React.FC = () => {
     hint?: string;
     kind: 'cloze' | 'qa' | 'retry';
   }) => {
-    updateActiveDeck((deck) => {
-      if (draftCard.id) {
-        return {
-          ...deck,
-          cards: deck.cards.map((c) =>
-            c.id === draftCard.id
-              ? { ...c, front: draftCard.front, back: draftCard.back, hint: draftCard.hint }
-              : c
-          ),
+    void import('./lib/fsrs').then(({ createInitialFsrsState }) => {
+      updateActiveDeck((deck) => {
+        if (draftCard.id) {
+          return {
+            ...deck,
+            cards: deck.cards.map((c) =>
+              c.id === draftCard.id
+                ? { ...c, front: draftCard.front, back: draftCard.back, hint: draftCard.hint }
+                : c
+            ),
+          };
+        }
+        const newCard: Flashcard = {
+          id: `manual-${Date.now().toString(36)}`,
+          front: draftCard.front,
+          back: draftCard.back,
+          hint: draftCard.hint,
+          kind: draftCard.kind,
+          tags: ['Elle Eklendi'],
+          fsrs: createInitialFsrsState(),
         };
-      }
-      const newCard: Flashcard = {
-        id: `manual-${Date.now().toString(36)}`,
-        front: draftCard.front,
-        back: draftCard.back,
-        hint: draftCard.hint,
-        kind: draftCard.kind,
-        tags: ['Elle Eklendi'],
-        fsrs: createInitialFsrsState(),
-      };
-      return { ...deck, cards: [newCard, ...deck.cards] };
+        return { ...deck, cards: [newCard, ...deck.cards] };
+      });
     });
   };
 
@@ -548,31 +590,33 @@ export const App: React.FC = () => {
 
   const handleWrongQuizAnswer = useCallback(
     (question: QuizQuestion) => {
-      updateActiveDeck((deck) => {
-        const retryId = `retry-${question.id}`;
-        const existing = deck.cards.find((c) => c.id === retryId);
-        if (existing) {
-          return {
-            ...deck,
-            cards: deck.cards.map((c) =>
-              c.id === retryId
-                ? { ...c, fsrs: { ...c.fsrs, leitnerBox: 1, dueAt: Date.now(), lapses: c.fsrs.lapses + 1 } }
-                : c
-            ),
+      void import('./lib/fsrs').then(({ createInitialFsrsState }) => {
+        updateActiveDeck((deck) => {
+          const retryId = `retry-${question.id}`;
+          const existing = deck.cards.find((c) => c.id === retryId);
+          if (existing) {
+            return {
+              ...deck,
+              cards: deck.cards.map((c) =>
+                c.id === retryId
+                  ? { ...c, fsrs: { ...c.fsrs, leitnerBox: 1, dueAt: Date.now(), lapses: c.fsrs.lapses + 1 } }
+                  : c
+              ),
+            };
+          }
+          const correctAnswer = question.options[question.correctIndex] ?? '';
+          const retryCard: Flashcard = {
+            id: retryId,
+            front: question.question,
+            back: `${correctAnswer} (${question.explanation})`,
+            kind: 'retry',
+            hint: question.concept,
+            sourceSentence: question.sourceSentence,
+            tags: ['Tekrar', question.concept],
+            fsrs: createInitialFsrsState(),
           };
-        }
-        const correctAnswer = question.options[question.correctIndex] ?? '';
-        const retryCard: Flashcard = {
-          id: retryId,
-          front: question.question,
-          back: `${correctAnswer} (${question.explanation})`,
-          kind: 'retry',
-          hint: question.concept,
-          sourceSentence: question.sourceSentence,
-          tags: ['Tekrar', question.concept],
-          fsrs: createInitialFsrsState(),
-        };
-        return { ...deck, cards: [retryCard, ...deck.cards] };
+          return { ...deck, cards: [retryCard, ...deck.cards] };
+        });
       });
     },
     [updateActiveDeck]
@@ -825,6 +869,7 @@ export const App: React.FC = () => {
                         readerSize={readerSize}
                         onReaderSizeChange={handleReaderSizeChange}
                         onExportMarkdown={() => void handleExportMarkdown()}
+                        onOpenWorksheet={() => setWorksheetModalOpen(true)}
                       />
                     </Suspense>
                   )}
@@ -895,7 +940,17 @@ export const App: React.FC = () => {
             decks={decks}
             activeDeck={activeDeck}
             onImportDecks={(imp, strat) => void handleImportBackupDecks(imp, strat)}
+            onOpenWorksheet={() => setWorksheetModalOpen(true)}
             onClose={() => setExportModalOpen(false)}
+          />
+        </Suspense>
+      )}
+
+      {worksheetModalOpen && activeDeck && (
+        <Suspense fallback={null}>
+          <WorksheetModal
+            deck={activeDeck}
+            onClose={() => setWorksheetModalOpen(false)}
           />
         </Suspense>
       )}

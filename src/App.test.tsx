@@ -146,4 +146,18 @@ describe('BozkırEdu Not App integration', () => {
       await screen.findByRole('heading', { level: 1, name: 'Dış AI Kimya Destesi' })
     ).toBeInTheDocument();
   });
+
+  it('opens printable A4 worksheet preview with answer key and section toggles', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState({}, '', '/?gorunum=calisma');
+    render(<App />);
+    await screen.findByRole('heading', { level: 1, name: /Hücre ve Organeller/i });
+
+    await user.click(screen.getByRole('button', { name: /A4 Çalışma Kâğıdı/i }));
+    expect(
+      await screen.findByRole('heading', { level: 2, name: /Cevap anahtarlı A4 çalışma kâğıdı/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/Cevap Anahtarı/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: /A4 Yazdır \/ PDF Kaydet/i })).toBeEnabled();
+  });
 });

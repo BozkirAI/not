@@ -2036,3 +2036,223 @@ html[data-motion='reduced'] .flashcard-button.is-flipped .card-face-front {
     min-width: 118px;
   }
 }
+
+/* =========================================
+   A4 WORKSHEET PREVIEW & @media print
+   ========================================= */
+.modal-panel-wide {
+  max-width: 860px;
+}
+
+.worksheet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+}
+
+.worksheet-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.worksheet-preview-frame {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  color: #000000;
+  padding: var(--space-6);
+  max-height: 52dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.print-sheet-root {
+  display: none;
+}
+
+.a4-sheet {
+  color: #000000;
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+.a4-header {
+  border-bottom: 2px solid #000000;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.a4-brand {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: #444444;
+  margin-bottom: 4px;
+}
+
+.a4-title {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.a4-meta {
+  margin: 4px 0 0;
+  font-size: 9pt;
+  color: #444444;
+}
+
+.a4-student-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.6fr;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 9.5pt;
+}
+
+.a4-section {
+  margin-bottom: 18px;
+}
+
+.a4-section-title {
+  margin: 0 0 8px;
+  font-size: 11.5pt;
+  font-weight: 700;
+  border-bottom: 1px solid #999999;
+  padding-bottom: 4px;
+  color: #000000;
+}
+
+.a4-concepts {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  background: #f5f5f5;
+  border-inline-start: 3px solid #000000;
+  font-size: 9.5pt;
+}
+
+.a4-subsection {
+  margin-bottom: 10px;
+  break-inside: avoid;
+}
+
+.a4-subsection-title {
+  margin: 0 0 4px;
+  font-size: 10.5pt;
+  font-weight: 700;
+}
+
+.a4-bullets {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.a4-bullets li {
+  margin-bottom: 3px;
+}
+
+.a4-question-list {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.a4-question-item {
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.a4-q-text {
+  margin: 0 0 6px;
+  white-space: pre-line;
+  font-weight: 500;
+}
+
+.a4-answer-line {
+  border-bottom: 1px dotted #555555;
+  height: 18px;
+  margin-top: 4px;
+}
+
+.a4-options-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  font-size: 9.8pt;
+}
+
+.a4-answer-key {
+  border-top: 2px dashed #000000;
+  padding-top: 12px;
+  break-before: page;
+  page-break-before: always;
+}
+
+.a4-key-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  font-size: 9.5pt;
+}
+
+.a4-key-list li {
+  margin-bottom: 3px;
+}
+
+.a4-quiz-key-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  font-size: 9.5pt;
+}
+
+.a4-footer {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #cccccc;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  color: #555555;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body > :not(.print-sheet-root) {
+    display: none !important;
+  }
+
+  .print-sheet-root {
+    display: block !important;
+  }
+}

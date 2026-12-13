@@ -75,7 +75,7 @@ export interface StudyDeck {
   subject: string;
   createdAt: number;
   updatedAt: number;
-  sourceType: 'sample' | 'text' | 'markdown' | 'pdf' | 'ai-paste';
+  sourceType: 'sample' | 'text' | 'markdown' | 'pdf' | 'docx' | 'pptx' | 'ai-paste';
   sourceName: string;
   sourceText: string;
   pageRange?: PageRangeInfo;

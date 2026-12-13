@@ -62,8 +62,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </h1>
 
             <p className="hero-lead">
-              Öğrenciler için, öğrenciler tarafından hazırlandı. PDF, Markdown ve düz metin notlarını tek
-              yerde özete, FSRS-5 bilgi kartına ve süreli mini teste çevir; abonelik ve reklam yok.{' '}
+              Öğrenciler için, öğrenciler tarafından hazırlandı. PDF, Word (.docx), PowerPoint (.pptx),
+              Markdown ve düz metin notlarını tek yerde özete, FSRS-5 bilgi kartına, mini teste ve A4
+              çalışma kâğıdına çevir; abonelik ve reklam yok.{' '}
               <strong>Verin cihazından asla ayrılmaz.</strong>
             </p>
 
@@ -333,10 +334,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </span>
                 <span className="feature-index">01</span>
               </div>
-              <h3 className="card-title">Çevrimdışı PDF ve Metin Okuma</h3>
+              <h3 className="card-title">Çevrimdışı PDF, Word ve Slayt Okuma</h3>
               <p className="card-desc">
-                PDF okuyucu yalnızca PDF seçildiğinde yerel worker ile yüklenir; sayfa aralığı seçimi,
-                karakter ve tahmini sayfa sayacı sunar.
+                PDF, <code translate="no">.docx</code> ve <code translate="no">.pptx</code> dosyaları
+                yalnızca seçildiğinde tarayıcıda tembel yüklenerek yerel olarak ayrıştırılır.
               </p>
             </article>
 
@@ -443,10 +444,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span className="icon-badge-solid">
                 <DownloadIcon size={16} />
               </span>
-              <h3 className="card-title">JSON, Anki TSV ve Markdown</h3>
+              <h3 className="card-title">A4 Çalışma Kâğıdı, JSON ve Anki</h3>
               <p className="card-desc">
-                Destelerini Birleştir veya Üzerine Yaz seçenekleriyle yedekle; Anki kartlarını ve ders
-                özetini tek tıkla indir.
+                Cevap anahtarı son sayfada tek tıkla A4 PDF yazdır; destelerini JSON, Anki TSV veya
+                Markdown olarak indir.
               </p>
             </article>
 

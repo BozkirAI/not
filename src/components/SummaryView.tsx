@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import type { ReaderSize, StudyDeck } from '../types/study';
-import { DownloadIcon } from './Icons';
+import { DownloadIcon, PrinterIcon } from './Icons';
 
 interface SummaryViewProps {
   deck: StudyDeck;
   readerSize: ReaderSize;
   onReaderSizeChange: (size: ReaderSize) => void;
   onExportMarkdown: () => void;
+  onOpenWorksheet: () => void;
 }
 
 const SIZE_ORDER: ReaderSize[] = ['sm', 'md', 'lg', 'xl'];
@@ -31,6 +32,7 @@ export const SummaryView: React.FC<SummaryViewProps> = ({
   readerSize,
   onReaderSizeChange,
   onExportMarkdown,
+  onOpenWorksheet,
 }) => {
   const [selectedConcept, setSelectedConcept] = useState<string | null>(null);
 
@@ -88,10 +90,16 @@ export const SummaryView: React.FC<SummaryViewProps> = ({
           </button>
         </div>
 
-        <button type="button" className="btn btn-sm" onClick={onExportMarkdown}>
-          <DownloadIcon size={14} />
-          <span>Markdown indir (.md)</span>
-        </button>
+        <div className="inline-row">
+          <button type="button" className="btn btn-sm btn-icon-lead" onClick={onOpenWorksheet}>
+            <PrinterIcon size={14} />
+            <span>A4 Çalışma Kâğıdı</span>
+          </button>
+          <button type="button" className="btn btn-sm btn-icon-lead" onClick={onExportMarkdown}>
+            <DownloadIcon size={14} />
+            <span>Markdown (.md)</span>
+          </button>
+        </div>
       </div>
 
       <article className="summary-article">
