@@ -5,6 +5,7 @@
     <img alt="BozkırEdu" src="./public/brand/bozkiredu-black.png" width="320" />
   </picture>
 </p>
+
 # BozkırEdu Not
 
 [![Canlı Uygulama](https://img.shields.io/badge/Canl%C4%B1-not.bozkiredu.org-000000?style=flat-square)](https://not.bozkiredu.org/)
@@ -20,6 +21,8 @@ Geliştirici: Deniz Çınar Güven (BozkırAI / BozkırEdu)
 Lisans: [MIT](./LICENSE)
 
 ![BozkırEdu Not etkileşimli tanıtım ve çalışma masası önizlemesi](./docs/assets/demo.gif)
+
+![BozkırEdu Not Ekran Görüntüsü (1440x900)](./docs/assets/preview.png)
 
 ## Temel özellikler
 
